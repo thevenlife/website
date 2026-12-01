@@ -98,206 +98,40 @@
 
 <div id="events-container">
 
-<p>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const container = document.getElementById("featured-events");
 
-<div id="2026-07-08"  class="date-item">
-<table class="tourtable">
-<tr>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">8th July 2026</th>
-  <td style="width:50%; border:none; background-color:#D3D3D3; padding: 2vh;"><p class="bold">2000 Trees Festival - UK</p></th>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">Not Performing</th>
-</tr>
-<tr>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:50%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-</tr>
-</table>
-</div>
+    try {
+        // Change this to the correct path to your events page
+        const response = await fetch("pages/tourdatesdump.html");
 
-<div id="2026-08-01"  class="date-item" >
-<table class="tourtable">
-<tr>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">1st August 2026</th>
-  <td style="width:50%; border:none; background-color:#D3D3D3; padding: 2vh;"><p class="bold">Cambridge Folk Festival - UK</p></th>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">Not Performing</th>
-</tr>
-<tr>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:50%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-</tr>
-</table>
-</div>
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
 
-<div id="2026-08-15"  class="date-item" >
-<table class="tourtable">
-<tr>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">15th August 2026</th>
-  <td style="width:50%; border:none; background-color:#D3D3D3; padding: 2vh;"><p class="bold">The Kings Head Folk Club - Cumofitt-on-the-Take, UK</p></th>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">Rescheduled Show due to guitar tuning accident</th>
-</tr>
-<tr>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:50%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-</tr>
-</table>
-</div>
+        const html = await response.text();
 
-<div id="2026-08-27"  class="date-item" >
-<table class="tourtable">
-<tr>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">27th August 2026</th>
-  <td style="width:50%; border:none; background-color:#D3D3D3; padding: 2vh;"><p class="bold">Cowal Gathering Festival - UK</p></th>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">Not Performing</th>
-</tr>
-<tr>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:50%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-</tr>
-</table>
-</div>
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, "text/html");
 
-<div id="2026-08-27"  class="date-item" >
-<table class="tourtable">
-<tr>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;;">27th August 2026</th>
-  <td style="width:50%; border:none; background-color:#D3D3D3; padding: 2vh;"><p class="bold">Reading Festival - UK</p></th>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">Not performing due to date clash with the Cowal Gathering, that we will also not be performing at</th>
-</tr>
-<tr>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:50%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-</tr>
-</table>
-</div>
+        const today = new Date().toISOString().split("T")[0];
 
-<div id="2026-09-04"  class="date-item" >
-<table class="tourtable">
-<tr>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">4th September 2026</th>
-  <td style="width:50%; border:none; background-color:#D3D3D3; padding: 2vh;"><p class="bold">Shrewsbury Folk Festival - UK</p></th>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">Not Performing</th>
-</tr>
-<tr>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:50%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-</tr>
-</table>
-</div>
+        const events = Array.from(doc.querySelectorAll(".date-item"))
+            .filter(event => event.id >= today)
+            .sort((a, b) => a.id.localeCompare(b.id))
 
-<div id="2027-09-05"  class="date-item" >
-<table class="tourtable">
-<tr>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">5th September 2027</th>
-  <td style="width:50%; border:none; background-color:#D3D3D3; padding: 2vh;"><p class="bold">Album Release Show @ The Garage - London, UK</p></th>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">No scheduled album release or show at this venue</th>
-</tr>
-<tr>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:50%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-</tr>
-</table>
-</div>
+        console.log("Found events:", events);
 
-<div id="2027-09-07"  class="date-item" >
-<table class="tourtable">
-<tr>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">7th September 2027</th>
-  <td style="width:50%; border:none; background-color:#D3D3D3; padding: 2vh;"><p class="bold">Album Release Show @ Thekla - Bristol, UK</p></th>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">No scheduled album release or show at this venue</th>
-</tr>
-<tr>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:50%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-</tr>
-</table>
-</div>
+        events.forEach(event => {
+            container.appendChild(event.cloneNode(true));
+        });
 
-<div id="2027-09-09"  class="date-item" >
-<table class="tourtable">
-<tr>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">9th September 2027</th>
-  <td style="width:50%; border:none; background-color:#D3D3D3; padding: 2vh;"><p class="bold">Histon Beer Festival @ The Red Lion - Cambridge, UK</p></th>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">Unscheduled Performance</th>
-</tr>
-<tr>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:50%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-</tr>
-</table>
-</div>
-
-<div id="2027-09-10"  class="date-item" >
-<table class="tourtable">
-<tr>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">10th September 2027</th>
-  <td style="width:50%; border:none; background-color:#D3D3D3; padding: 2vh;"><p class="bold">Album Release Show @ King Tuts - Glasgow, UK</p></th>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">No scheduled album release or show at this venue</th>
-</tr>
-<tr>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:50%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-</tr>
-</table>
-</div>
-
-<div id="2027-09-12"  class="date-item" >
-<table class="tourtable">
-<tr>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">12th September 2027</th>
-  <td style="width:50%; border:none; background-color:#D3D3D3; padding: 2vh;"><p class="bold">Album Release Show @ The White Lion - Starkholmes, UK</p></th>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">No scheduled album release or show at this venue</th>
-</tr>
-<tr>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:50%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-</tr>
-</table>
-</div>
-
-<div id="2027-09-08"  class="date-item" >
-<table class="tourtable">
-<tr>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">8th September 2027</th>
-  <td style="width:50%; border:none; background-color:#D3D3D3; padding: 2vh;"><p class="bold">Album Release Show @ KOKO - London, UK</p></th>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">No scheduled album release or show at this venue</th>
-</tr>
-<tr>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:50%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-</tr>
-</table>
-</div>
-
-<div id="2027-01-09"  class="date-item" >
-<table class="tourtable">
-<tr>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">9th January 2027</th>
-  <td style="width:50%; border:none; background-color:#D3D3D3; padding: 2vh;"><p class="bold">The Boileroom - Guildford, UK</p></th>
-  <td style="width:25%; border:none; background-color:#D3D3D3; padding: 2vh;">THIS IS NOT A DRILL. IT IS AN ACTUAL LIVE SHOW WE WILL PLAY AT</th>
-</tr>
-<tr>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:50%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-  <td style="width:25%; border:none; background-color:#7E1D17; padding: 1vh;"></th>
-</tr>
-</table>
-</div>
-
-</p>
-
-</div>
+    } catch (err) {
+        console.error("Error:", err);
+    }
+});
+</script>
 
 <div style="height: 10%; width: 100%;">
 </div>
