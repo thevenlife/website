@@ -160,6 +160,33 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
+<div style="height: 10%; width: 100%;">
+	Past Shows
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const today = new Date().toISOString().split("T")[0];
+    const container = document.getElementById("events-container");
+
+    // Get all event divs
+    const events = Array.from(container.querySelectorAll(".date-item"));
+
+    // Hide today and past events
+    events.forEach(event => {
+        if (event.id >= today - 10) {
+            event.style.display = "none";
+        }
+    });
+
+    // Sort by date (earliest future event first)
+    events.sort((a, b) => a.id.localeCompare(b.id));
+
+    // Reorder the divs
+    events.forEach(event => container.appendChild(event));
+});
+</script>
+
 
 <!-- Footer -->
 <div class="footercontainer">
