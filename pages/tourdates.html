@@ -98,6 +98,15 @@
 
 <div id="featured-events"></div>
 
+<div style="height: 10%; width: 100%;"></div>
+
+<div class="button" style="text-align:center;">
+  <h3>Past Shows</h3>
+</div>
+
+<!-- Past Events Container -->
+<div id="past-events"></div>
+
 <script>
 document.addEventListener("DOMContentLoaded", async () => {
     const container = document.getElementById("featured-events");
@@ -134,9 +143,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 </script>
 
 
-<div style="height: 10%; width: 100%;">
-</div>
-
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     const today = new Date().toISOString().split("T")[0];
@@ -160,12 +166,9 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
-<div class="button" style="text-align:center;">
-  <h>Past Shows</h>
-</div>
 
 <script>
-document.addEventListener("DOMContentLoaded2", () => {
+document.addEventListener("DOMContentLoaded", () => {
     const today = new Date().toISOString().split("T")[0];
     const container = document.getElementById("events-container");
 
