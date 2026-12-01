@@ -161,7 +161,10 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 
 <div style="height: 10%; width: 100%;">
-	Past Shows
+</div>
+
+<div class="button" style="text-align:center;">
+  <h>Past Shows</h>
 </div>
 
 <script>
@@ -174,7 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Hide today and past events
     events.forEach(event => {
-        if (event.id >= today - 10) {
+        if (event.id => today - 10) {
             event.style.display = "none";
         }
     });
