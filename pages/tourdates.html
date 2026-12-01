@@ -174,13 +174,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Hide today and past events
     events.forEach(event => {
-        if (event.id => today - 10) {
+        if (event.id >= today) {
             event.style.display = "none";
         }
     });
 
     // Sort by date (earliest future event first)
-    events.sort((a, b) => a.id.localeCompare(b.id));
+    events.sort((a, b) => b.id.localeCompare(a.id));
 
     // Reorder the divs
     events.forEach(event => container.appendChild(event));
