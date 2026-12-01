@@ -96,6 +96,7 @@
 <div style="text-align:center; padding-top:14vh">
 </div>
 
+<!-- Upcoming Events Container -->
 <div id="featured-events"></div>
 
 <div style="height: 10%; width: 100%;"></div>
@@ -109,10 +110,11 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", async () => {
-    const container = document.getElementById("featured-events");
+    const upcomingContainer = document.getElementById("featured-events");
+    const pastContainer = document.getElementById("past-events");
 
     try {
-        // Change this to the correct path to your events page
+        // Fetch your events page once
         const response = await fetch("../pages/tourdatesdump.html");
 
         if (!response.ok) {
@@ -120,73 +122,33 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
         const html = await response.text();
-
         const parser = new DOMParser();
         const doc = parser.parseFromString(html, "text/html");
 
         const today = new Date().toISOString().split("T")[0];
+        const allEvents = Array.from(doc.querySelectorAll(".date-item"));
 
-        const events = Array.from(doc.querySelectorAll(".date-item"))
+        // 1. Filter and sort Upcoming Events (earliest future event first)
+        const upcomingEvents = allEvents
             .filter(event => event.id >= today)
-            .sort((a, b) => a.id.localeCompare(b.id))
+            .sort((a, b) => a.id.localeCompare(b.id));
 
-        console.log("Found events:", events);
+        upcomingEvents.forEach(event => {
+            upcomingContainer.appendChild(event.cloneNode(true));
+        });
 
-        events.forEach(event => {
-            container.appendChild(event.cloneNode(true));
+        // 2. Filter and sort Past Events (most recent past event first)
+        const pastEvents = allEvents
+            .filter(event => event.id < today)
+            .sort((a, b) => b.id.localeCompare(a.id));
+
+        pastEvents.forEach(event => {
+            pastContainer.appendChild(event.cloneNode(true));
         });
 
     } catch (err) {
-        console.error("Error:", err);
+        console.error("Error loading events:", err);
     }
-});
-</script>
-
-
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-    const today = new Date().toISOString().split("T")[0];
-    const container = document.getElementById("events-container");
-
-    // Get all event divs
-    const events = Array.from(container.querySelectorAll(".date-item"));
-
-    // Hide today and past events
-    events.forEach(event => {
-        if (event.id <= today - 10) {
-            event.style.display = "none";
-        }
-    });
-
-    // Sort by date (earliest future event first)
-    events.sort((a, b) => a.id.localeCompare(b.id));
-
-    // Reorder the divs
-    events.forEach(event => container.appendChild(event));
-});
-</script>
-
-
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-    const today = new Date().toISOString().split("T")[0];
-    const container = document.getElementById("events-container");
-
-    // Get all event divs
-    const events = Array.from(container.querySelectorAll(".date-item"));
-
-    // Hide today and past events
-    events.forEach(event => {
-        if (event.id >= today) {
-            event.style.display = "none";
-        }
-    });
-
-    // Sort by date (earliest future event first)
-    events.sort((a, b) => b.id.localeCompare(a.id));
-
-    // Reorder the divs
-    events.forEach(event => container.appendChild(event));
 });
 </script>
 
