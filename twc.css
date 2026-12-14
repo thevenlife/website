@@ -770,12 +770,13 @@ nav ul li a:hover{
 }
 
 @media (max-width: 768px) {
-  .substack-post {
-    width: 92% !important;
-    margin: 0 auto !important;
-    padding: 0 !important;
-    float: none !important;
-  }
+    .substack-post {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+    }
 
   .substack-post,
   .substack-post * {
