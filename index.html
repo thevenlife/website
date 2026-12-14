@@ -185,6 +185,12 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
 <style>
+  /* 1. Removes the white gap between the outer border and the image/card */
+  .substack-post {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
   .substack-post,
   .substack-post * {
     box-sizing: border-box;
@@ -197,7 +203,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     max-width: 100%;
     overflow: hidden;
     background-color: #ffffff;
-    /* Outer border removed so it doesn't double up with your wrapper container */
   }
 
   .blogindexcolumnleft {
@@ -206,6 +211,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     background-position: center;
     background-repeat: no-repeat;
     min-height: 180px;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   .blogindexcolumnright {
@@ -226,8 +233,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     font-family: futura, sans-serif;
   }
 
-  /* On mobile, push "Read More..." cleanly to the right since the author info is hidden */
+  .author-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* 2. Forces the author icon and date to hide on mobile despite display:flex */
   @media (max-width: 768px) {
+    .author-meta.mobileHide {
+      display: none !important;
+    }
     .blog-footer {
       justify-content: flex-end;
     }
@@ -280,17 +296,16 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         <!-- Footer -->
         <div class="blog-footer">
-          <!-- Hidden on mobile using your existing .mobileHide class -->
-          <div class="mobileHide" style="display:flex; align-items:center; gap:8px;">
+          <div class="author-meta mobileHide">
             <img src="graphics/icons/iconblog.jpg" style="border-radius:50%; width:32px; height:32px; object-fit:cover; flex-shrink:0;">
-            <div style="text-align:left; font-size:12px; line-height:1.2;">
+            <div style="text-align:left; font-size:1.5vmax; line-height:1.2;">
               The Wine Club<br>${item.pubDate.substring(0,10)}
             </div>
           </div>
 
-<div style="text-align:right; flex-shrink:0;">
-  <a href="pages/blogpost.html?blogtitle=${item.title}&blogdate=${item.pubDate.substring(0,10)}&blogimage=${imageUrl}&number=${blognumber}" style="text-decoration:none; color:#7E1D17; font-family:inherit; font-size:1.5vmax;">Read More...</a>
-</div>
+          <div style="text-align:right; flex-shrink:0;">
+            <a href="pages/blogpost.html?blogtitle=${item.title}&blogdate=${item.pubDate.substring(0,10)}&blogimage=${imageUrl}&number=${blognumber}" style="text-decoration:none; color:#7E1D17; font-family:inherit; font-size:1.5vmax;">Read More...</a>
+          </div>
         </div>
       </div>
 
