@@ -8,7 +8,6 @@
     font-weight: normal;
     font-style: normal;
     font-display: swap;
-    font-style: normal;
 }
 
 @font-face {
@@ -20,7 +19,11 @@
     font-weight: normal;
     font-style: normal;
     font-display: swap;
-    font-style: normal;
+}
+
+html, body {
+  overflow-x: hidden;
+  width: 100%;
 }
 
 h {
@@ -125,7 +128,6 @@ a.hover {
   width: 30vw;
   cursor: pointer;
   margin: auto;
-
 }
 
 /* Menu */
@@ -178,7 +180,6 @@ nav ul li a{
 nav ul li a:hover{
   text-decoration: none;
   color: rgba(126,29,23,1);
-
 }
 
 .dropdown{
@@ -241,10 +242,6 @@ nav ul li a:hover{
 /* 4 column container */
 .responsive-three-column-grid {
     display:block;
-}
-
-/* columns */
-.responsive-three-column-grid {
     padding:0rem;
 }
 
@@ -326,6 +323,7 @@ nav ul li a:hover{
   width: 45px !important;
   height: 45px !important;
   object-fit: cover !important;
+  aspect-ratio: 1 / 1;
 }
 
 .author-details {
@@ -344,43 +342,6 @@ nav ul li a:hover{
   color: #7E1D17;
   font-family: "futura";
   font-size: 1.5vmax;
-}
-
-/* Mobile-Only Blog Fixes */
-@media (max-width: 768px) {
-  .button {
-    box-sizing: border-box !important;
-  }
-
-  .responsive-blog-column-grid > * {
-    width: 90% !important;
-    margin: 2vh auto !important;
-    padding: 0 !important;
-    border-width: 1px !important;
-  }
-
-  .blogindexcolumnleft {
-    flex: 0 0 42% !important;
-    min-height: 150px !important;
-  }
-
-  .blogindexcolumnright {
-    flex: 1 !important;
-    padding: 10px 12px !important;
-  }
-
-  .blogindexcolumnright p {
-    margin: 0 0 6px 0 !important;
-  }
-
-  .author-meta.mobileHide {
-    display: none !important;
-  }
-
-  .blog-footer {
-    justify-content: flex-end !important;
-    margin-top: 6px !important;
-  }
 }
 
 
@@ -439,14 +400,6 @@ nav ul li a:hover{
 .responsive-two-column-grid {
     display:block;
     text-align: center;
-    padding-top: 2vh;
-    padding-left: 2vh;
-    padding-right: 2vh;
-
-}
-
-/* columns */
-.responsive-two-column-grid {
     padding:0;
     margin: auto;
 }
@@ -465,12 +418,7 @@ nav ul li a:hover{
     display:flex;
     background-color: #fff;
     text-align: center;
-    padding-top: 2vh;
     flex-direction: column-reverse;
-}
-
-/* columns */
-.responsive-two-column-grid-reverse {
     padding:0;
     margin: auto;
 }
@@ -487,7 +435,6 @@ nav ul li a:hover{
 /* Two Column Image */
 .twocolumn {
   width:50vw;
-
 }
 
 /* Items */
@@ -504,7 +451,7 @@ nav ul li a:hover{
   background-size: cover;
   z-index: 0;
   position: relative;
-  bottom: 0
+  bottom: 0;
   left: 0;
   width: 100%;
 }
@@ -522,7 +469,6 @@ nav ul li a:hover{
   width: 90%;
   text-align: center;
   font-size: 3vh;
-  text-align: center;
   font-family: "futura";
   color: #000;
   background-color: #7E1D17;
@@ -535,6 +481,7 @@ nav ul li a:hover{
   width: 100%;
   text-align: center;
   padding: 2vh;
+  box-sizing: border-box;
 }
 
 .selectionbtn{
@@ -681,14 +628,10 @@ nav ul li a:hover{
   background-color: #fff;
   margin: auto;
   text-align: center;
-}
-
-.tabcontent {
-  animation: fadeEffect 1s; /* Fading effect takes 1 second */
+  animation: fadeEffect 1s;
 }
 
 /** Social Button CSS **/
-
 .share-btn {
   display: inline-block;
   color: #ffffff;
@@ -697,7 +640,7 @@ nav ul li a:hover{
   outline: none;
   text-align: center;
   font-size: 2.5vh;
-  margin: 2 0em;
+  margin: 2px 0em;
 }
 
 .share-btn:focus,
@@ -715,139 +658,144 @@ nav ul li a:hover{
 .share-btn.email       { background: #444444; }
 .share-btn.myspace     { background: #0e1079; }
 
-
 /* Go from zero to full opacity */
 @keyframes fadeEffect {
   from {opacity: 0;}
   to {opacity: 1;}
 }
 
-/* Mobile Show */
+/* Mobile & Tablet View (1200px and below) */
 @media (max-width: 1200px) {
   .mobileHide {
     display: none;
   }
-  .indexblog {
-    width: 55vmax;
-  }
-  /* Insta Feed*/
-  .instafeed-container{
-	  padding-left:15%;
-	  padding-right:15%;
-  }
-}
 
-@media (max-width: 1200px) {
   .indexcontainer {
     display: none;
   }
+
   .mobileShow {
     display: inline;
   }
+
   .indexblog {
-	  padding-left:2%;
-	  padding-right:2%;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
   }
-  /* Insta Feed*/
-  .instafeed-container{
-	  padding-left:2%;
-	  padding-right:2%;
-  }
-}
 
-@media (min-width: 1201px) {
-  .mobileShow{
-    display: none;
+  /* Insta Feed */
+  .instafeed-container {
+    padding-left: 2%;
+    padding-right: 2%;
   }
-  .indexblog {
-    width: 55vmax;
-  }
-  /* Insta Feed*/
-  .instafeed-container{
-	  padding-left:15%;
-	  padding-right:15%;
-  }
-}
 
-@media (max-width: 768px) {
-    .substack-post {
-      width: 100% !important;
-      max-width: 100% !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      border: none !important;
-    }
+  /* Blog Card Mobile Overrides */
+  .button {
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+  }
 
-  .substack-post,
-  .substack-post * {
-    box-sizing: border-box;
+  .responsive-blog-column-grid {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .responsive-blog-column-grid > * {
+    width: 90% !important;
+    max-width: 90% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    border: 1px solid #7E1D17 !important;
+    box-sizing: border-box !important;
+  }
+
+  .substack-post {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
   }
 
   .blogrow {
     display: flex !important;
     align-items: stretch !important;
     width: 100% !important;
-    max-width: 100% !important;
-    overflow: hidden !important;
-    background-color: #ffffff;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   .blogindexcolumnleft {
-    flex: 0 0 45% !important;
-    width: auto !important;
-    height: auto !important;
-    min-height: 180px !important;
-    background-size: cover !important;
-    background-position: center !important;
+    flex: 0 0 42% !important;
+    width: 42% !important;
+    min-height: 140px !important;
     margin: 0 !important;
     padding: 0 !important;
-    float: none !important;
+    background-size: cover !important;
+    background-position: center !important;
   }
 
   .blogindexcolumnright {
     flex: 1 !important;
-    min-width: 0 !important;
-    width: auto !important;
-    padding: 15px !important;
+    width: 58% !important;
+    padding: 10px 12px !important;
     margin: 0 !important;
-    float: none !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
   }
 
-  .blog-footer {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    margin-top: 12px !important;
-    font-family: futura, sans-serif;
+  .blogindexcolumnright .mobileShow p.bold {
+    font-size: 2.4vh !important;
+    line-height: 1.2 !important;
+    margin: 0 0 6px 0 !important;
+  }
+
+  .blogindexcolumnright .mobileShow p {
+    font-size: 2vh !important;
+    line-height: 1.25 !important;
+    margin: 0 !important;
   }
 
   .author-meta.mobileHide {
     display: none !important;
   }
 
-  .blog-readmore-wrap {
-    text-align: right;
-    flex-shrink: 0;
-  }
-
-  .blog-readmore-link {
-    text-decoration: none;
-    color: #7E1D17;
-    font-family: inherit;
-    font-size: 1.5vmax;
+  .blog-footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    margin-top: 8px !important;
+    padding: 0 !important;
   }
 }
 
-/* Desktop styling for the new footer classes so desktop looks identical to before */
-@media (min-width: 769px) {
+/* Desktop View (1201px and above) */
+@media (min-width: 1201px) {
+  .mobileShow {
+    display: none;
+  }
+
+  .indexblog {
+    width: 55vmax;
+  }
+
+  /* Insta Feed */
+  .instafeed-container {
+    padding-left: 15%;
+    padding-right: 15%;
+  }
+
   .blog-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-family: futura, sans-serif;
+    font-family: "futura";
   }
 
   .author-meta {
@@ -857,28 +805,23 @@ nav ul li a:hover{
   }
 
   .author-avatar {
-    border-radius: 50%;
-    width: 45px;
-    height: 45px;
-    object-fit: cover;
-  }
-
-  .author-details {
-    text-align: left;
-    font-size: 1.5vmax;
-  }
-
-  .blog-readmore-link {
-    text-decoration: none;
-    color: #7E1D17;
-    font-size: 1.5vmax;
-  }
-  
-  .author-avatar {
     border-radius: 50% !important;
     width: 45px !important;
     height: 45px !important;
     object-fit: cover !important;
     aspect-ratio: 1 / 1;
+  }
+
+  .author-details {
+    text-align: left;
+    font-size: 1.5vmax;
+    line-height: 1.2;
+  }
+
+  .blog-readmore-link {
+    text-decoration: none;
+    color: #7E1D17;
+    font-family: "futura";
+    font-size: 1.5vmax;
   }
 }
