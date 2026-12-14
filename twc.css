@@ -802,7 +802,7 @@ nav ul li a:hover{
     font-size: 2.2vh !important;
   }
 
-  /* Blogpost Mobile View */
+  /* Blogpost Mobile View (Locks font sizes & spacing against address-bar resizing) */
   .blogpost-wrapper {
     width: 100% !important;
     margin: 0 !important;
@@ -822,9 +822,20 @@ nav ul li a:hover{
   }
 
   .blogpost-body {
-    padding: 2vh !important;
+    padding: 16px !important;
     box-sizing: border-box !important;
     width: 100% !important;
+  }
+
+  .blogpost-body h {
+    font-size: 36px !important;
+    line-height: 1.15 !important;
+  }
+
+  .blogpost-body p,
+  .blogpost-body a {
+    font-size: 20px !important;
+    line-height: 1.45 !important;
   }
 
   .blogpost-author {
@@ -833,20 +844,25 @@ nav ul li a:hover{
     justify-content: center !important;
     gap: 10px !important;
     width: 100% !important;
-    margin-bottom: 1.5vh !important;
+    margin-bottom: 12px !important;
+  }
+
+  .blogpost-author p.blog {
+    font-size: 20px !important;
+    line-height: 1.2 !important;
   }
 
   .blogpost-share {
     width: 100% !important;
-    margin-bottom: 2vh !important;
-    font-size: 2.5vh !important;
+    margin-bottom: 16px !important;
+    font-size: 18px !important;
     font-family: "futura" !important;
     color: #000 !important;
   }
 
   .blogpost-share-label {
     text-align: left !important;
-    margin-bottom: 0.8vh !important;
+    margin-bottom: 6px !important;
   }
 
   .blogpost-share-buttons {
@@ -860,7 +876,8 @@ nav ul li a:hover{
     flex: 1 !important;
     text-align: center !important;
     margin: 0 !important;
-    padding: 0.6vh 0 !important;
+    padding: 6px 0 !important;
+    font-size: 18px !important;
   }
 }
 
