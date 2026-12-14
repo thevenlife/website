@@ -24,22 +24,24 @@
 html, body {
   overflow-x: hidden;
   width: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 h {
-  font-size: 7vh;
+  font-size: 7svh;
   font-family: "futuraBold";
   color: #fff;
 }
 
 p {
-  font-size: 3vh;
+  font-size: 3svh;
   font-family: "futura";
   color: #000;
 }
 
 p.blog {
-  font-size: 3vh;
+  font-size: 3svh;
   margin-top: 0;
   margin-bottom: 0;
   font-family: "futura";
@@ -47,31 +49,31 @@ p.blog {
 }
 
 p.bold {
-  font-size: 3.5vh;
+  font-size: 3.5svh;
   font-family: "futuraBold";
   color: #000;
 }
 
 p.description {
-  font-size: 2.5vh;
+  font-size: 2.5svh;
   font-family: "futura";
   color: #000;
 }
 
 p.white {
-  font-size: 3vh;
+  font-size: 3svh;
   font-family: "futura";
   color: #fff;
 }
 
 a {
-  font-size: 3vh;
+  font-size: 3svh;
   font-family: "futura";
   color: #000;
 }
 
 a.hover {
-  font-size: 3vh;
+  font-size: 3svh;
   font-family: "futura";
   color: #7E1D17;
 }
@@ -115,7 +117,7 @@ a.hover {
   margin-right: auto;
   z-index: 99;
   position: fixed;
-  top: 3vh;
+  top: 3svh;
   filter: invert(100%);
 }
 
@@ -214,7 +216,7 @@ nav ul li a:hover{
 .maintext{
   width: 100%;
   text-align: center;
-  padding: 2vh;
+  padding: 2svh;
 }
 
 /* Containers */
@@ -229,13 +231,13 @@ nav ul li a:hover{
 .mediacontainer {
   display: flex;
   justify-content: center;
-  padding: 2vh;
+  padding: 2svh;
 }
 
 .mediacontainerwhite {
   display: flex;
   justify-content: center;
-  padding: 2vh;
+  padding: 2svh;
   background-color: #fff;
 }
 
@@ -382,9 +384,9 @@ nav ul li a:hover{
 .text {
   background-color: #7E1D17;
   color: white;
-  font-size: 3vh;
+  font-size: 3svh;
   font-family: futura;
-  padding: 2vh;
+  padding: 2svh;
 }
 
 /* tablet breakpoint */
@@ -468,7 +470,7 @@ nav ul li a:hover{
 .tourtable{
   width: 90%;
   text-align: center;
-  font-size: 3vh;
+  font-size: 3svh;
   font-family: "futura";
   color: #000;
   background-color: #7E1D17;
@@ -480,7 +482,7 @@ nav ul li a:hover{
 .button{
   width: 100%;
   text-align: center;
-  padding: 2vh;
+  padding: 2svh;
   box-sizing: border-box;
 }
 
@@ -490,12 +492,12 @@ nav ul li a:hover{
   margin: auto;
   display: inline-block;
   background: rgba(0,0,0,1);
-  padding: 2vh;
+  padding: 2svh;
   box-sizing: border-box;
   text-decoration: none;
   color: rgba(255,255,255,1);
   transition-duration: 0.4s;
-  font-size: 4vh;
+  font-size: 4svh;
   text-align: center;
   font-weight: lighter;
   font-family: "futura";
@@ -509,8 +511,8 @@ nav ul li a:hover{
 
 /* Icons */
 .icon{
-  height: 10vh;
-  padding-top: 2vh;
+  height: 10svh;
+  padding-top: 2svh;
   margin:auto;
 }
 
@@ -518,14 +520,14 @@ nav ul li a:hover{
 /* Review */
 .review{
   width: 100%;
-  padding-top: 2vh;
-  padding-bottom: 4vh;
+  padding-top: 2svh;
+  padding-bottom: 4svh;
   box-sizing: border-box;
   position: relative;
   background: #fff;
 }
 .reviewcontent{
-  font-size: 3vh;
+  font-size: 3svh;
   font-weight: lighter;
   font-family: "futura";
   color: #000;
@@ -550,7 +552,7 @@ nav ul li a:hover{
 
 /* Mailing List Signup */
 .mailinglistsignup{
-  font-size: 3vh;
+  font-size: 3svh;
   font-weight: lighter;
   font-family: "futura";
   color: #000;
@@ -576,7 +578,7 @@ nav ul li a:hover{
 }
 
 .logofooter{
-  width: 35vh;
+  width: 35svh;
   margin: auto;
   cursor: pointer;
 }
@@ -595,7 +597,7 @@ nav ul li a:hover{
 .lyrics{
   width: 100%;
   text-align: center;
-  padding: 2vh;
+  padding: 2svh;
 }
 
 /* Style the buttons that are used to open the tab content */
@@ -636,10 +638,10 @@ nav ul li a:hover{
   display: inline-block;
   color: #ffffff;
   border: none;
-  padding: 0.1em 0.5vh;
+  padding: 0.1em 0.5svh;
   outline: none;
   text-align: center;
-  font-size: 2.5vh;
+  font-size: 2.5svh;
   margin: 2px 0em;
 }
 
@@ -764,13 +766,13 @@ nav ul li a:hover{
   }
 
   .blogindexcolumnright .mobileShow p.bold {
-    font-size: 3vh !important;
+    font-size: 3svh !important;
     line-height: 1.2 !important;
     margin: 0 0 8px 0 !important;
   }
 
   .blogindexcolumnright .mobileShow p {
-    font-size: 2.6vh !important;
+    font-size: 2.6svh !important;
     line-height: 1.25 !important;
     margin: 0 !important;
   }
@@ -788,15 +790,15 @@ nav ul li a:hover{
   }
 
   .blog-readmore-link {
-    font-size: 2.2vh !important;
+    font-size: 2.2svh !important;
   }
 
-  /* Blog Page (#substack-feed) Mobile Spacing & Header Clearance (Placed AFTER generic grid rules so it wins) */
+  /* Blog Page (#substack-feed) Mobile Spacing & Header Clearance */
   #substack-feed.responsive-blog-column-grid {
     display: block !important;
     width: 100% !important;
-    margin: 14vh 0 0 0 !important;
-    padding: 2vh 0 !important;
+    margin: 14svh 0 0 0 !important;
+    padding: 2svh 0 !important;
     box-sizing: border-box !important;
   }
 
@@ -804,13 +806,13 @@ nav ul li a:hover{
     display: block !important;
     width: 90% !important;
     max-width: 90% !important;
-    margin: 0 auto 4vh auto !important;
+    margin: 0 auto 4svh auto !important;
     padding: 0 !important;
     border: 1px solid #7E1D17 !important;
     box-sizing: border-box !important;
   }
 
-  /* Blogpost Mobile View (Locks font sizes & spacing against address-bar resizing) */
+  /* Blogpost Mobile View */
   .blogpost-wrapper {
     width: 100% !important;
     margin: 0 !important;
