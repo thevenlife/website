@@ -454,7 +454,6 @@ nav ul li a:hover{
   bottom: 0;
   left: 0;
   width: 100%;
-  background-image: var(--bg-desktop);
 }
 
 /* Album Cover */
@@ -696,9 +695,6 @@ nav ul li a:hover{
     padding: 0 !important;
     margin: 0 auto !important;
     box-sizing: border-box !important;
-  }
-  .parallax {
-    background-image: var(--bg-mobile, var(--bg-desktop));
   }
 
   /* Insta Feed */
