@@ -241,19 +241,30 @@ nav ul li a:hover{
   background-color: #fff;
 }
 
-/* 4 column container */
+/* 4 column container (Mobile: description full width on top, Buy Here / Listen Here / Date equally spaced on one row below) */
 .responsive-three-column-grid {
-    display:block;
-    padding:0rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  text-align: center;
+  padding: 0rem;
 }
 
-/* tablet breakpoint */
+.responsive-three-column-grid > div:first-child {
+  grid-column: 1 / -1;
+}
+
+/* Desktop breakpoint */
 @media (min-width:1200px) {
-    .responsive-three-column-grid {
-        display: grid;
-        grid-auto-rows: 1fr;
-        grid-template-columns: 5fr 2fr 2fr 1fr;
-    }
+  .responsive-three-column-grid {
+    display: grid;
+    grid-auto-rows: 1fr;
+    grid-template-columns: 5fr 2fr 2fr 1fr;
+  }
+
+  .responsive-three-column-grid > div:first-child {
+    grid-column: auto;
+  }
 }
 
 /* Horizontal Rule */
