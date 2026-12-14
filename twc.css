@@ -703,18 +703,7 @@ nav ul li a:hover{
     padding-right: 2%;
   }
 
-  /* Blog Page (#substack-feed) Mobile Spacing & Header Offset */
-  #substack-feed.responsive-blog-column-grid {
-    margin-top: 15vh !important;
-    padding-top: 1vh !important;
-    padding-bottom: 2vh !important;
-  }
-
-  #substack-feed.responsive-blog-column-grid > * {
-    margin: 0 auto 3vh auto !important;
-  }
-
-  /* Blog Card Mobile Overrides (Scoped ONLY to index blog section) */
+  /* Index Page Blog Card Mobile Overrides (Scoped ONLY to index blog section) */
   .button:has(.responsive-blog-column-grid),
   .button:has(.substack-post) {
     width: 100% !important;
@@ -723,17 +712,17 @@ nav ul li a:hover{
     box-sizing: border-box !important;
   }
 
-  .responsive-blog-column-grid {
+  .button .responsive-blog-column-grid {
     display: block !important;
     width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
   }
 
-  .responsive-blog-column-grid > * {
+  .button .responsive-blog-column-grid > * {
     width: 90% !important;
     max-width: 90% !important;
-    margin: 0 auto 3vh auto !important;
+    margin: 0 auto !important;
     padding: 0 !important;
     border: 1px solid #7E1D17 !important;
     box-sizing: border-box !important;
@@ -800,6 +789,25 @@ nav ul li a:hover{
 
   .blog-readmore-link {
     font-size: 2.2vh !important;
+  }
+
+  /* Blog Page (#substack-feed) Mobile Spacing & Header Clearance (Placed AFTER generic grid rules so it wins) */
+  #substack-feed.responsive-blog-column-grid {
+    display: block !important;
+    width: 100% !important;
+    margin: 14vh 0 0 0 !important;
+    padding: 2vh 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  #substack-feed.responsive-blog-column-grid > div {
+    display: block !important;
+    width: 90% !important;
+    max-width: 90% !important;
+    margin: 0 auto 4vh auto !important;
+    padding: 0 !important;
+    border: 1px solid #7E1D17 !important;
+    box-sizing: border-box !important;
   }
 
   /* Blogpost Mobile View (Locks font sizes & spacing against address-bar resizing) */
