@@ -250,44 +250,48 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             output += `
 
-<div style="width:100%;">
-  <article class="substack-post">
-    <div class="blogrow">
+				<div style="width:100%;">
+					<article class="substack-post">
+   		 		<div class="blogrow">
 
-      <!-- Left Image Column -->
-      <div class="blogindexcolumnleft" style="background-image:url('${imageUrl}');"></div>
+     	   		<!-- Left Image Column -->
+      	  			<div class="blogindexcolumnleft" style="background-image:url('${imageUrl}');">
+					</div>
 
-      <!-- Right Content Column -->
-      <div class="blogindexcolumnright">
-        <div>
-          <div class="mobileHide">
-            <p class="bold" style="font-size:3vw; color:#7E1D17; margin-top:0;">${item.title}</p>
-            <p>${item.description.substring(7, 200)}...</p>
-            <hr class="hrred">
-          </div>
+				<!-- Right Content Column -->
+     	   			<div class="blogindexcolumnright">
+        				<div>
+         	 				<div class="mobileHide">
+           	 					<p class="bold" style="font-size:3vw; color:#7E1D17; margin-top:0;">${item.title}</p>
+            					<p>${item.description.substring(7, 200)}...</p>
+            					<hr class="hrred">
+          					</div>
 
-          <div class="mobileShow">
-            <p class="bold" style="color:#7E1D17; margin-top:0;">${item.title}</p>
-            <p>${item.description.substring(7, 50)}...</p>
-          </div>
-        </div>
+          				<div class="mobileShow">
+           	 				<p class="bold" style="color:#7E1D17; margin-top:0;">${item.title}</p>
+           	 				<p>${item.description.substring(7, 50)}...</p>
+          				</div>
+       	 			</div>
 
-        <!-- Footer (Replaces floats) -->
-        <div class="blog-footer">
-          <div style="display:flex; align-items:center; gap:8px;">
-            <img src="graphics/icons/iconblog.jpg" style="border-radius:50%; width:32px; height:32px; object-fit:cover; flex-shrink:0;">
-            <div style="text-align:left; font-size:12px; line-height:1.2;">
-              The Wine Club<br>${item.pubDate.substring(0,10)}
-            </div>
-          </div>
+        		<!-- Footer (Replaces floats) -->
+        			<div class="blog-footer">
+         	 			<div class="mobileHide" style="display:flex; align-items:center; gap:8px;">
+           	 				
+							<img src="graphics/icons/iconblog.jpg" style="border-radius:50%; width:32px; height:32px; 							object-fit:cover; flex-shrink:0;">
+            					<div style="text-align:left; font-size:12px; line-height:1.2;">
+              						The Wine Club<br>${item.pubDate.substring(0,10)}
+            					</div>
+									
+									
+          				</div>
 
-          <div style="text-align:right; flex-shrink:0;">
-            <a href="pages/blogpost.html?blogtitle=${item.title}&blogdate=${item.pubDate.substring(0,10)}&blogimage=${imageUrl}&number=${blognumber}" style="text-decoration:none; color:#7E1D17; font-size:12px; font-weight:bold;">Read More...</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
+          				<div style="text-align:right; flex-shrink:0;">	 
+							<a href="pages/blogpost.html?blogtitle=${item.title}&blogdate=${item.pubDate.substring(0,10)}&blogimage=${imageUrl}&number=${blognumber}" style="text-decoration:none; color:#7E1D17; font-size:12px; font-weight:bold;">Read More...</a>
+          				</div>
+									
+        			</div>
+      			</div>
+			</div>
   </article>
 </div>
               `;
