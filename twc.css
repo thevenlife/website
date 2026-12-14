@@ -269,19 +269,18 @@ nav ul li a:hover{
 
 /* blog column container */
 .responsive-blog-column-grid > * {
-    display:block;
-}
-
-/* columns */
-.responsive-blog-column-grid > * {
-    margin: 5%;
-    border-style: solid;
-    border-color: #7E1D17;
-    border-width: 0.3vw;
+  display: block;
+  margin: 5%;
+  border-style: solid;
+  border-color: #7E1D17;
+  border-width: 0.3vw;
+  box-sizing: border-box;
 }
 
 .blogrow {
   display: flex;
+  align-items: stretch;
+  width: 100%;
 }
 
 .blogcolumnleft {
@@ -294,10 +293,94 @@ nav ul li a:hover{
 
 .blogindexcolumnleft {
   flex: 50%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .blogindexcolumnright {
   flex: 50%;
+  min-width: 0;
+  padding: 1.5vw 2vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.blog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "futura";
+}
+
+.author-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.author-avatar {
+  border-radius: 50% !important;
+  width: 45px !important;
+  height: 45px !important;
+  object-fit: cover !important;
+}
+
+.author-details {
+  text-align: left;
+  font-size: 1.5vmax;
+  line-height: 1.2;
+}
+
+.blog-readmore-wrap {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.blog-readmore-link {
+  text-decoration: none;
+  color: #7E1D17;
+  font-family: "futura";
+  font-size: 1.5vmax;
+}
+
+/* Mobile-Only Blog Fixes */
+@media (max-width: 768px) {
+  .button {
+    box-sizing: border-box !important;
+  }
+
+  .responsive-blog-column-grid > * {
+    width: 90% !important;
+    margin: 2vh auto !important;
+    padding: 0 !important;
+    border-width: 1px !important;
+  }
+
+  .blogindexcolumnleft {
+    flex: 0 0 42% !important;
+    min-height: 150px !important;
+  }
+
+  .blogindexcolumnright {
+    flex: 1 !important;
+    padding: 10px 12px !important;
+  }
+
+  .blogindexcolumnright p {
+    margin: 0 0 6px 0 !important;
+  }
+
+  .author-meta.mobileHide {
+    display: none !important;
+  }
+
+  .blog-footer {
+    justify-content: flex-end !important;
+    margin-top: 6px !important;
+  }
 }
 
 
