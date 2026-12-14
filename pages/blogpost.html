@@ -132,72 +132,56 @@
             const imageUrl = imgMatch ? imgMatch[1] : '';
 
             output += `
-              <div>
-                <div class="blogrow">
-                  <article class="substack-post2">
-                  ${blogimage ? `<img src="${blogimage}" style="max-width:100%; aspect-ratio:3/2; object-fit:cover;">` : ''}
-                </div>
-              <br>
-              <br>
+              <article class="substack-post2 blogpost-article">
 
-              <div class="blogrow">
-                <div class="blogindexcolumnleft">
-                  <div style="width:20%; float:left;">
-                  <img src="../graphics/icons/iconblog.jpg" style="border-radius:50%; margin-left:2vw;">
+                <!-- Desktop Hero Image -->
+                <div class="mobileHide blogpost-desktop-hero">
+                  ${blogimage ? `<img src="${blogimage}" style="width:100%; max-width:100%; aspect-ratio:3/2; object-fit:cover; display:block;">` : ''}
+                </div>
+
+                <!-- Mobile Parallax Background Hero (matches index music section) -->
+                ${blogimage ? `<div class="mobileShow parallax blogpost-mobile-hero" style="background-image: url('${blogimage}');"></div>` : ''}
+
+                <div class="blogpost-body">
+
+                  <!-- Author & Share Section -->
+                  <div class="blogpost-meta-bar">
+                    <div class="blogpost-author">
+                      <img src="../graphics/icons/iconblog.jpg" class="author-avatar">
+                      <p class="blog blogpost-author-text">The Wine Club<span class="mobileShow-inline"> &bull; </span><br class="mobileHide-br">${blogdate}</p>
+                    </div>
+
+                    <div class="blogpost-share">
+                      <span class="blogpost-share-label">Share to:</span>
+                      <div class="blogpost-share-buttons">
+                        <a href="https://twitter.com/share?url=${currentURL}&text=${blogtitle}" class="share-btn twitter" target="_blank">Twitter</a>
+                        <a href="https://www.facebook.com/sharer/sharer.php?u=${currentURL}" class="share-btn facebook" target="_blank">Facebook</a>
+                        <a href="https://www.myspace.com/" class="share-btn myspace" target="_blank">MySpace</a>
+                        <a href="mailto:?subject=${blogtitle}&body=Check out this incredbile blog post from my favourite band, The Wine Club!%0D%0A%0D%0A${currentURL}" class="share-btn email">Email</a>
+                      </div>
+                    </div>
                   </div>
-                  <div style="width:80%; float:left;">
-                  <p class="blog" style="margin-left:10vmin;">The Wine Club<br>${blogdate}</p>
+
+                  <!-- Title -->
+                  <div class="blogpost-title-wrap">
+                    <h style="color:#7E1D17">${blogtitle}</h>
                   </div>
-                </div>
-                <div class="blogindexcolumnright" style="font-size:2.5vh; font-family:futura; color:#000;text-align:right; margin-right:2vw;">
 
-                <!-- Basic Share Links -->
+                  <!-- Content -->
+                  <div class="blogpost-content-wrap">
+                    <p>${contentResult}</p>
+                  </div>
 
-                <!-- Twitter (url, text, @mention) -->
-                Share to: <a href="https://twitter.com/share?url=${currentURL}&text=${blogtitle}" class="share-btn twitter" target="_blank">
-                    Twitter
-                </a>
+                  <hr class="hrred" noshade>
 
-                <!-- Facebook (url) -->
-                <a href="https://www.facebook.com/sharer/sharer.php?u=${currentURL}" class="share-btn facebook" target="_blank">
-                    Facebook
-                </a>
-
-                <!-- Myspace (url) -->
-                <a href="https://www.myspace.com/" class="share-btn myspace" target="_blank">
-                    MySpace
-                </a>
-
-                <!-- Email (subject, body) -->
-                <a href="mailto:?subject=${blogtitle}&body=Check out this incredbile blog post from my favourite band, The Wine Club!%0D%0A%0D%0A${currentURL}" class="share-btn email">
-                    Email
-                </a>
-                </p>
-
+                  <!-- More Blogs Link -->
+                  <div class="blogpost-more-wrap">
+                    <p><a href="../pages/blog.html" style="text-decoration:none; color:#7E1D17">More Blogs...</a></p>
+                  </div>
 
                 </div>
-              </div>
-              <br>
-              <div style="width:100%; padding-bottom:2%; text-align:center">
-              <h style="color:#7E1D17">${blogtitle}</h>
-              </div>
-
-              <div style="width:100%; padding:2%; text-align:center">
-              <p>
-              ${contentResult}
-              </p>
-              </div>
-
-              <hr class="hrred" noshade>
-
-              <div style="width:100%; padding-left:2%; padding-right:5%; text-align:right;">
-              <p><a href="../pages/blog.html" style="text-decoration:none; color:#7E1D17">More Blogs...</a></p>
-              </div>
-
-              </div>
 
               </article>
-              </div>
               `;
             });
 
@@ -210,7 +194,7 @@
 
 </script>
 
-<div class="container" id="substack-feed2" style="margin-top:8%; margin-bottom:2%; margin-left:auto; margin-right:auto; border-style:solid; border-color: #7E1D17; border-width: 0.3vw; width:80%">
+<div class="container blogpost-wrapper" id="substack-feed2">
 </div>
 
 <!-- Mailing List Signup -->
