@@ -726,18 +726,18 @@ nav ul li a:hover{
   box-sizing: border-box;
 }
 
-/* Mobile & Tablet View (1200px and below) */
-@media (max-width: 1200px) {
+/* Mobile & Tablet View (768px and below - excludes iPad/Desktop) */
+@media (max-width: 768px) {
   .mobileHide {
-    display: none;
+    display: none !important;
   }
 
   .indexcontainer {
-    display: none;
+    display: none !important;
   }
 
   .mobileShow {
-    display: inline;
+    display: inline !important;
   }
 
   .indexblog {
@@ -852,7 +852,9 @@ nav ul li a:hover{
   .blogpost-mobile-hero {
     display: block !important;
     width: 100% !important;
-    min-height: 45vh !important;
+    height: 66.67vw !important;
+    min-height: 220px !important;
+    background-attachment: scroll !important;
     background-size: cover !important;
     background-position: center !important;
     background-repeat: no-repeat !important;
@@ -918,11 +920,19 @@ nav ul li a:hover{
   }
 }
 
-/* Desktop View (1201px and above) */
-@media (min-width: 1201px) {
+/* Tablet & Desktop View (769px and above) */
+@media (min-width: 769px) {
   .mobileShow,
   .mobileShow-inline {
-    display: none;
+    display: none !important;
+  }
+
+  .mobileHide {
+    display: block;
+  }
+
+  .indexcontainer {
+    display: block;
   }
 
   .indexblog {
