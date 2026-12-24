@@ -93,16 +93,16 @@
 </div>
 
 
-<script>
+<%
 	today = Date
 	mindate = DateSerial(Year(today), 1, 1)
 	maxdate = DateSerial(Year(today), 1, 5)
 	
-	If today >= mindate And today <= maxdate Then %> <p><center>test</center></p>
-	Else <p>no</p>
+	If today >= mindate And today <= maxdate Then %> <p>test</p> <%
+	Else %> <p>no</p> <%
 	endif
 
-</script>
+%>
 
 <!-- hero image -->
 <div class="container" style="background-image:url(images/pages/index/indexbg1Xmas.jpg); background-size:contain; margin-top:5vh; margin-bottom:12vh">
