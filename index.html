@@ -92,35 +92,9 @@
   </div>
 </div>
 
-<script>
-	
-var d = new Date();
-var Day = d.getDate();
-// Below function returs 0 to 11. So we have added +1
-var Month = d.getMonth() + 1;
-
-// January, February, December
-if (Month == 12 || Month <= 2) {
-    document.container.backgroundImage = url("images/pages/index/indexbg1Xmas.jpg");
-}
-// March, April, May 
-else if (Month >= 3 && Month <= 5) {
-    document.body.style.backgroundImage = url("springTree.jpg");
-}
-// June, July, August
-else if (Month >= 6 && Month <= 8) {
-    document.body.style.backgroundImage = url("summerTree.jpg");
-}
-// September, October, November
-else if (Month >= 9 && Month <= 11) {
-    document.body.style.backgroundImage = url("autumnTree.jpg");
-}
-
-</script>
-
 
 <!-- hero image -->
-<div class="container" style="background-size:contain; margin-top:5vh; margin-bottom:12vh">
+<div class="container" style="background-image:url(images/pages/index/indexbg1Xmas.jpg); background-size:contain; margin-top:5vh; margin-bottom:12vh">
   <div style="flex-grow:1; width:100%; height:100%; margin:auto; text-align:center"><img src="graphics/logos/logowhite.png" style="width:90%; padding-bottom:12vh;"><br><h>Like alcohol, but for your ears.</h>
   </div>
 </div>
