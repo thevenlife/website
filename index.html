@@ -10,7 +10,7 @@
 
 </head>
 
-<body style="background-color:#7E1D17; margin:0">
+<body style="background-color:#7E1D17; margin:0" onload="heroImage()">
 
 
 <!-- mobile menu  -->
@@ -94,7 +94,39 @@
 
 
 <!-- hero image -->	
-<div id="heroImage" class="container" style="background-image: url(images/pages/index/indexbg1Xmas.jpg); background-size:contain; margin-top:5vh; margin-bottom:12vh">
+<script>
+function heroImage() {
+
+	var d = new Date();
+    
+		if ((d.getMonth() === 11) && (d.getDate() > 20) && (d.getDate() < 28)){
+  			var seasonalImage = "https://thewineclubmusic.com/images/pages/index/indexbg1Xmas.jpg";
+        
+        } else if ((d.getMonth() === 11) && (d.getDate() > 27)){
+  			var seasonalImage = "https://thewineclubmusic.com/images/pages/index/indexbg2027.jpg";
+	
+            } else if ((d.getMonth() === 0) && (d.getDate() > 3)){
+  			var seasonalImage = "https://thewineclubmusic.com/images/pages/index/indexbg2027.jpg";
+	
+            } else if ((d.getMonth() === 0) && (d.getDate() > 23) && (d.getDate() < 28)){
+  			var seasonalImage = "https://thewineclubmusic.com/images/pages/index/indexbgBurns.jpg";
+            
+			} else if ((d.getMonth() === 9) && (d.getDate() > 29)){
+  			var seasonalImage = "https://thewineclubmusic.com/images/pages/index/indexbgHalloween.jpg";
+				} else if ((d.getMonth() === 10) && (d.getDate() < 3)){
+  			var seasonalImage = "https://thewineclubmusic.com/images/pages/index/indexbgHalloween.jpg";
+        
+        } else {
+			var seasonalImage = "https://thewineclubmusic.com/images/pages/index/indexbg1.jpg";
+		};
+      
+        
+  document.getElementById("heroImage").style.backgroundImage = 'url('+seasonalImage+')';
+}
+
+</script>
+
+<div id="heroImage" class="container" style="background-size:contain; margin-top:5vh; margin-bottom:12vh">
   <div style="flex-grow:1; width:100%; height:100%; margin:auto; text-align:center"><img src="graphics/logos/logowhite.png" style="width:90%; padding-bottom:12vh;"><br><h>Like alcohol, but for your ears.</h>
   </div>
 </div>		
