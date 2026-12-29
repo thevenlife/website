@@ -122,6 +122,18 @@ function setHeroImage() {
 			
 			} else if ((d.getMonth() === 10) && (d.getDate() < 3)){
   			var seasonalImage = "images/pages/index/indexbgHalloween.jpg";
+			
+        	} else if ((d.getMonth() === 1) && (d.getDate() > 12) && (d.getDate() < 16)){
+			var seasonalImage = "images/pages/index/indexbgValentine.jpg";
+			
+    		} else if ((d.getMonth() === 2) && (d.getDate() > 15) && (d.getDate() < 18)){
+			var seasonalImage = "images/pages/index/indexbgPatrick.jpg";
+			
+			} else if ((d.getMonth() === 10) && (d.getDate() > 3) && (d.getDate() < 7)){
+			var seasonalImage = "images/pages/index/indexbgFireworks.jpg";
+			
+      		} else if ((d.getMonth() === 2) && (d.getDate() > 21) && (d.getDate() < 31)){
+			var seasonalImage = "images/pages/index/indexbgEaster.jpg";
         
         	} else {
 			var seasonalImage = "images/pages/index/indexbg1.jpg";
